@@ -1,0 +1,58 @@
+﻿@model JobBoardPlatform.Models.JobPost
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+@{
+    ViewData["Title"] = "Job Details";
+
+    var isEmployer = User.IsInRole("Employer");
+    var isAdmin = User.IsInRole("Admin");
+    var isJobSeeker = User.IsInRole("JobSeeker");
+    var currentUserId = UserManager.GetUserId(User);
+    var isOwner = currentUserId == Model.EmployerId;
+}
+
+
+
+
+
+<div class="job-details card shadow-lg p-4 mt-4">
+    <h2 class="text-center text-primary mb-4">@Model.Title</h2>
+
+    <div class="details-content">
+        <p><strong>Description:</strong> @Model.Description</p>
+        <p><strong>Location:</strong> @Model.Location</p>
+        <p><strong>Salary:</strong> @Model.SalaryRange</p>
+        <p><strong>Job Type:</strong> @Model.JobType</p>
+        <p><strong>Expires On:</strong> @Model.ExpirationDate.ToString("dd MMM yyyy")</p>
+        <p><strong>Posted By:</strong> @Model.Employer?.UserName</p>
+    </div>
+
+
+<div class="mb-4 d-flex flex-wrap gap-2">
+    <!-- Show Edit/Delete buttons only to the owner or Admin -->
+    @if ((isEmployer && isOwner) || isAdmin)
+    {
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
+            Edit
+        </a>
+        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
+             Delete
+        </a>
+    }
+
+    <!-- Show Apply button to Job Seekers only -->
+    @if (isJobSeeker)
+    {
+        <a asp-controller="JobApplications" asp-action="Apply" asp-route-jobPostId="@Model.Id" class="btn btn-success">
+           Apply Now
+        </a>
+    }
+
+    <a asp-action="PublicList" class="btn btn-secondary">
+        Back to Listings
+    </a>
+</div>
+
+</div>

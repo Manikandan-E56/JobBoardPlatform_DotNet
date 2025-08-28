@@ -1,0 +1,45 @@
+﻿@model IEnumerable<JobBoardPlatform.Models.JobApplication>
+
+@{
+    ViewData["Title"] = "My Applications";
+}
+
+<h2 class="mt-2  text-center">My Applications</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info mt-4 text-center">You have not applied for any jobs yet.</div>
+}
+else
+{
+    <table class="table table-bordered table-hover mt-3 custom-table">
+        <thead>
+            <tr>
+                <th>Job Title</th>
+                <th>Company</th>
+                <th>Applied On</th>
+                <th>Status</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var application in Model)
+            {
+                <tr>
+                    <td>@application.JobPost.Title</td>
+                    <td>@application.JobPost.CompanyName</td>
+                    <td>@application.AppliedOn.ToString("dd MMM yyyy")</td>
+                    <td>@application.Status</td>
+                    <td>
+                        <a class="btn btn-sm btn-info"
+                           asp-controller="JobPosts"
+                           asp-action="Details"
+                           asp-route-id="@application.JobPostId">
+                            View
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

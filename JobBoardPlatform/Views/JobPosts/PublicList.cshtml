@@ -1,0 +1,53 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model IEnumerable<JobBoardPlatform.Models.JobPost>
+
+@{
+    ViewData["Title"] = "Job Listings";
+}
+
+<h2 class="fs-1 fw-bolder mx-lg-3  ">Available Job Listings</h2>
+
+<form method="get">
+    <div class="search">
+        <div class="col-md-3  ">
+            <input type="text" name="searchString" class="form-control" placeholder="Search by title or description" />
+        </div>
+        <div class="col-md-3 ">
+            <input type="text" name="location" class="form-control" placeholder="Location" />
+        </div>
+        <div class="col-md-3 ">
+            <select name="jobType" class="form-control">
+                <option value="">-- Job Type --</option>
+                <option value="Full-Time">Full-Time</option>
+                <option value="Part-Time">Part-Time</option>
+                <option value="Internship">Internship</option>
+            </select>
+        </div>
+        <div class="col-md-2 ">
+            <button type="submit" class="btn btn-primary">Filter</button>
+        </div>
+    </div>
+</form>
+    
+<div class="jobpostcontent">
+@foreach (var job in Model)
+{
+    <div class="jobpost ">
+        <p > 📅@job.ExpirationDate.ToShortDateString()</p>
+        <h3>@job.Title</h3>
+        <h4>@job.CompanyName</h4>
+        <p>📌@job.Location</p>
+        <p>@job.JobType</p>
+        <p>@job.SalaryRange</p>
+        <p>@job.Employer.UserName</p>
+         <a asp-action="Details" asp-route-id="@job.Id" class="btn btn-sm btn-info rounded-2">Details</a>
+
+
+
+   </div>
+}
+</div> 

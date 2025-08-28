@@ -1,0 +1,50 @@
+﻿@model IEnumerable<JobBoardPlatform.Models.JobApplication>
+
+@{
+    ViewData["Title"] = "Received Applications";
+}
+
+<div class="container p-4">
+    <h2 class="fw-bold mb-4">@ViewData["Title"]</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center">
+            No applications have been received yet.
+        </div>
+    }
+    else
+    {
+        <table class="table table-hover table-bordered align-middle shadow-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th>Job Title</th>
+                    <th>Applicant</th>
+                    <th>Message</th>
+                    <th>Resume</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var app in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold">@app.JobPost?.Title</td>
+                        <td>@app.JobSeeker?.UserName</td>
+                        <td>@app.Message</td>
+                        <td>
+                            <a href="@app.ResumeUrl" target="_blank" class="btn btn-sm btn-outline-primary">
+                                 View Resume
+                            </a>
+                        </td>
+                        <td>
+                            <span class="badge p-2 bg-success">@app.Status</span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+

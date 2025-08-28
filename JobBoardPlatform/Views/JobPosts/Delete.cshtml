@@ -1,0 +1,32 @@
+﻿@model JobBoardPlatform.Models.JobPost
+
+@{
+    ViewData["Title"] = "Delete Job";
+}
+
+<div class="container p-4 ">
+    <div class="card shadow border-0 ">
+        <div class="card-header bg-danger text-white">
+            <h4 class="mb-0"> Confirm Job Deletion</h4>
+        </div>
+        <div class="card-body">
+            <p class="text-danger fw-bold">Are you sure you want to delete this job? This action cannot be undone.</p>
+
+            <div class="bg-light p-3 rounded mb-3">
+                <p><strong>Title:</strong> @Model.Title</p>
+                <p><strong>Location:</strong> @Model.Location</p>
+                <p><strong>Salary:</strong> @Model.SalaryRange</p>
+            </div>
+
+            <form asp-action="Delete" method="post" class="d-flex gap-2">
+                <input type="hidden" asp-for="Id" />
+                <button type="submit" class="btn btn-danger">
+                    Yes, Delete
+                </button>
+                <a asp-action="Index" class="btn btn-secondary">
+                     Cancel
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
